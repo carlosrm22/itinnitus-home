@@ -1,0 +1,17 @@
+{
+  "name": "itinnitus-home",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "wrangler pages dev ./",
+    "deploy": "wrangler pages deploy ./ --project-name itinnitus-home"
+  },
+  "dependencies": {
+    "stripe": "^17.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}
