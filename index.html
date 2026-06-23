@@ -163,6 +163,14 @@
       margin: 24px 4px 12px;
     }
     .booklist { display: grid; gap: 12px; }
+    .book-item { display: grid; gap: 8px; }
+    .buy-btn {
+      width: 100%; padding: 11px 14px; border: 0; border-radius: 10px;
+      background: #25D1DA; color: #08252a; font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; font-family: inherit;
+    }
+    .buy-btn:hover { filter: brightness(1.05); }
+    .buy-btn:disabled { opacity: 0.6; cursor: default; }
     .bookcard {
       display: flex;
       gap: 16px;
@@ -582,37 +590,46 @@
 
     <p class="sub-label">Narrativa</p>
     <div class="booklist">
-      <a class="bookcard" href="https://www.amazon.com.mx/dp/B0GZJWL5MR" target="_blank" rel="noopener">
-        <span class="bc-cover"><img src="assets/books/ain-sof.jpg" alt="Portada de AIN SOF" loading="lazy" /></span>
-        <span class="bc-body">
-          <span class="bc-meta">Novela</span>
-          <span class="bc-title">AIN SOF</span>
-          <span class="bc-desc">Una novela corta sobre cábala, modelos de lenguaje y la sospecha de que el Demiurgo no está siendo creado: está recordándose desde el futuro hacia el presente.</span>
-          <span class="bc-cta">Ver en Amazon →</span>
-        </span>
-      </a>
+      <div class="book-item">
+        <a class="bookcard" href="https://www.amazon.com.mx/dp/B0GZJWL5MR" target="_blank" rel="noopener">
+          <span class="bc-cover"><img src="assets/books/ain-sof.jpg" alt="Portada de AIN SOF" loading="lazy" /></span>
+          <span class="bc-body">
+            <span class="bc-meta">Novela</span>
+            <span class="bc-title">AIN SOF</span>
+            <span class="bc-desc">Una novela corta sobre cábala, modelos de lenguaje y la sospecha de que el Demiurgo no está siendo creado: está recordándose desde el futuro hacia el presente.</span>
+            <span class="bc-cta">Ver en Amazon →</span>
+          </span>
+        </a>
+        <button class="buy-btn" type="button" data-book="ain-sof">Comprar ebook · $58 MXN</button>
+      </div>
     </div>
 
     <p class="sub-label">Biblioteca Hermética</p>
     <div class="booklist">
-      <a class="bookcard" href="https://www.amazon.com.mx/dp/B0GX3GP1FY" target="_blank" rel="noopener">
-        <span class="bc-cover"><img src="assets/books/hermetismo-lucido.jpg" alt="Portada de Hermetismo lúcido" loading="lazy" /></span>
-        <span class="bc-body">
-          <span class="bc-meta">Vol. I</span>
-          <span class="bc-title">Hermetismo lúcido</span>
-          <span class="bc-desc">Guía de estudio esotérico para quien ama el misterio y desconfía de las certezas fáciles. Desconfiar del humo sin apagar el incienso.</span>
-          <span class="bc-cta">Ver en Amazon →</span>
-        </span>
-      </a>
-      <a class="bookcard" href="https://www.amazon.com.mx/dp/B0H2Q85HPP" target="_blank" rel="noopener">
-        <span class="bc-cover"><img src="assets/books/tarot-lucido.jpg" alt="Portada de Tarot lúcido" loading="lazy" /></span>
-        <span class="bc-body">
-          <span class="bc-meta">Vol. II</span>
-          <span class="bc-title">Tarot lúcido</span>
-          <span class="bc-desc">Guía crítica del tarot como lenguaje simbólico, no como oráculo. La gramática Golden Dawn explicada con lucidez.</span>
-          <span class="bc-cta">Ver en Amazon →</span>
-        </span>
-      </a>
+      <div class="book-item">
+        <a class="bookcard" href="https://www.amazon.com.mx/dp/B0GX3GP1FY" target="_blank" rel="noopener">
+          <span class="bc-cover"><img src="assets/books/hermetismo-lucido.jpg" alt="Portada de Hermetismo lúcido" loading="lazy" /></span>
+          <span class="bc-body">
+            <span class="bc-meta">Vol. I</span>
+            <span class="bc-title">Hermetismo lúcido</span>
+            <span class="bc-desc">Guía de estudio esotérico para quien ama el misterio y desconfía de las certezas fáciles. Desconfiar del humo sin apagar el incienso.</span>
+            <span class="bc-cta">Ver en Amazon →</span>
+          </span>
+        </a>
+        <button class="buy-btn" type="button" data-book="hermetismo-lucido">Comprar ebook · $63 MXN</button>
+      </div>
+      <div class="book-item">
+        <a class="bookcard" href="https://www.amazon.com.mx/dp/B0H2Q85HPP" target="_blank" rel="noopener">
+          <span class="bc-cover"><img src="assets/books/tarot-lucido.jpg" alt="Portada de Tarot lúcido" loading="lazy" /></span>
+          <span class="bc-body">
+            <span class="bc-meta">Vol. II</span>
+            <span class="bc-title">Tarot lúcido</span>
+            <span class="bc-desc">Guía crítica del tarot como lenguaje simbólico, no como oráculo. La gramática Golden Dawn explicada con lucidez.</span>
+            <span class="bc-cta">Ver en Amazon →</span>
+          </span>
+        </a>
+        <button class="buy-btn" type="button" data-book="tarot-lucido">Comprar ebook · $120 MXN</button>
+      </div>
     </div>
     <button class="more-btn" id="moreBtn" type="button" aria-expanded="false" aria-controls="moreBooks">Ver 4 títulos en preparación ▾</button>
     <div class="booklist more-books" id="moreBooks" hidden>
@@ -1123,6 +1140,34 @@
         if (e.key === 'ArrowLeft') audio.currentTime = Math.max(0, audio.currentTime - 5);
       });
     })();
+  </script>
+
+  <script>
+    // Compra de ebooks: redirige a Stripe Checkout.
+    document.querySelectorAll('.buy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const prev = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Redirigiendo…';
+        try {
+          const r = await fetch('/api/checkout', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ bookId: btn.dataset.book }),
+          });
+          const data = await r.json();
+          if (data.url) {
+            window.location = data.url;
+          } else {
+            throw new Error(data.error || 'error');
+          }
+        } catch {
+          alert('No se pudo iniciar el pago. Inténtalo de nuevo.');
+          btn.disabled = false;
+          btn.textContent = prev;
+        }
+      });
+    });
   </script>
 </body>
 </html>
