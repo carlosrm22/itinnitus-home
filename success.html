@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¡Gracias por tu compra! · itinnitus</title>
+  <meta name="robots" content="noindex" />
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0e0e10; color: #f2f2f2;
+           display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 24px; }
+    .card { max-width: 460px; text-align: center; background: #1a1a1e; border-radius: 16px;
+            padding: 32px; }
+    h1 { font-size: 1.4rem; margin: 0 0 12px; }
+    a.dl { display: inline-block; margin-top: 16px; padding: 12px 20px; border-radius: 10px;
+           background: #25D1DA; color: #08252a; font-weight: 700; text-decoration: none; }
+    .muted { color: #9a9aa2; font-size: 0.9rem; margin-top: 18px; }
+    a.home { color: #9a9aa2; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="state">Confirmando tu pago…</div>
+    <p class="muted"><a class="home" href="/">← Volver a itinnitus.com</a></p>
+  </div>
+  <script>
+    (async () => {
+      const el = document.getElementById('state');
+      const sessionId = new URLSearchParams(location.search).get('session_id');
+      if (!sessionId) { el.textContent = 'Falta el identificador de la compra.'; return; }
+      try {
+        const r = await fetch('/api/order?session_id=' + encodeURIComponent(sessionId));
+        const data = await r.json();
+        if (r.ok && data.downloadUrl) {
+          el.innerHTML = '<h1>¡Gracias por tu compra!</h1>' +
+            '<p>Tu ebook <strong>' + data.title + '</strong> está listo.</p>' +
+            '<a class="dl" href="' + data.downloadUrl + '">Descargar ebook</a>' +
+            '<p class="muted">También te enviamos el enlace por correo. Válido 24 h.</p>';
+        } else {
+          el.innerHTML = '<h1>Pago en proceso</h1><p>Si ya pagaste, revisa tu correo: ' +
+            'te enviaremos el enlace de descarga en breve.</p>';
+        }
+      } catch {
+        el.textContent = 'No pudimos confirmar el pago. Revisa tu correo.';
+      }
+    })();
+  </script>
+</body>
+</html>
