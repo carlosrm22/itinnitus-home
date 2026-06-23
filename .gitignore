@@ -3,6 +3,9 @@ node_modules/
 .wrangler/
 *.log
 
+# Secretos locales de Cloudflare Pages Functions (nunca subir)
+.dev.vars
+
 # Audios pesados: se publican por wrangler direct-upload, no por git.
 # Se ignora SOLO el audio por extensión; albums.js y los covers SÍ se versionan.
 assets/music/**/*.mp3
