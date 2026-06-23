@@ -1,5 +1,7 @@
 name = "itinnitus-home"
-pages_build_output_dir = "."
+# Directorio de publicación dedicado: SOLO assets públicos (lo arma scripts/build-dist.sh).
+# Evita subir .dev.vars, wrangler.toml, docs, etc. como estáticos públicos.
+pages_build_output_dir = "dist"
 compatibility_date = "2024-11-01"
 compatibility_flags = ["nodejs_compat"]
 
