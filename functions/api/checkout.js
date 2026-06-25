@@ -1,6 +1,10 @@
 import Stripe from 'stripe';
 import { CATALOG } from '../_catalog.js';
 
+// Venta de ebooks deshabilitada: los títulos están en KDP Select (exclusividad
+// digital con Amazon). Reactivar = poner true y restaurar los botones en index.html.
+const STORE_ENABLED = false;
+
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
     status,
@@ -10,6 +14,10 @@ function json(obj, status = 200) {
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+
+  if (!STORE_ENABLED) {
+    return json({ error: 'La venta de ebooks no está disponible.' }, 503);
+  }
 
   let body;
   try {
