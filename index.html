@@ -156,6 +156,27 @@
     .accent-red .icon    { background: rgba(227,6,19,.12);  color: var(--red); }
     .accent-yellow .icon { background: rgba(255,222,0,.18); color: #b58a00; }
 
+    /* Novedad destacada */
+    .novelty-card {
+      align-items: flex-start;
+      padding: 20px;
+      border-color: rgba(227,6,19,.32);
+      background: linear-gradient(135deg, rgba(227,6,19,.08), var(--card) 56%);
+    }
+    .novelty-card .icon { width: 46px; height: 46px; border-radius: 13px; }
+    .novelty-card .icon svg { width: 27px; height: 27px; }
+    .novelty-card .body { display: flex; flex-direction: column; gap: 4px; }
+    .novelty-kicker {
+      color: var(--red);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .novelty-card .title { font-size: 1.08rem; }
+    .novelty-card .sub { line-height: 1.48; }
+    .novelty-cta { margin-top: 3px; color: var(--blue); font-size: .82rem; font-weight: 700; }
+
     /* Libros: tarjetas con portada grande + reseña */
     .sub-label {
       font-size: .8rem;
@@ -579,11 +600,32 @@
 
     <!-- ============ NAVEGACIÓN ============ -->
     <nav class="section-nav" aria-label="Secciones">
+      <a href="#novedad">Novedad</a>
       <a href="#libros">Libros</a>
       <a href="#musica">Música</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#codigo">Código</a>
       <a href="#contacto">Contacto</a>
+    </nav>
+
+    <!-- ============ NOVEDAD ============ -->
+    <p class="section-label" id="novedad">Novedad</p>
+    <nav class="links" aria-label="Proyecto destacado">
+      <a class="link novelty-card accent-red" href="https://rubik.itinnitus.com" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 2 8 4.5v9L12 20l-8-4.5v-9L12 2Z"/>
+            <path d="m4 6.5 8 4.5 8-4.5M12 11v9M8 4.2l8 4.5M8 8.7l8-4.5"/>
+          </svg>
+        </span>
+        <span class="body">
+          <span class="novelty-kicker">Nuevo laboratorio interactivo</span>
+          <span class="title">Armonía Estocástica Rubik</span>
+          <span class="sub">Un cubo digital que convierte giros y recorridos en restricciones armónicas. Incluye tutorial de la teoría, tratado navegable y diagramas de acordes para piano y guitarra.</span>
+          <span class="novelty-cta">Explorar el laboratorio →</span>
+        </span>
+        <span class="chev" aria-hidden="true">↗</span>
+      </a>
     </nav>
 
     <!-- ============ LIBROS ============ -->
