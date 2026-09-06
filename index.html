@@ -185,6 +185,59 @@
       .novelty-card--kamea .novelty-kicker { color: var(--yellow); }
     }
 
+    /* PlanckGames: invitación destacada, con su acuarela ya publicada. */
+    .planckgames-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+      scroll-margin-top: 14px;
+      color: #284535;
+      border: 2px solid #d5bb82;
+      border-radius: 22px;
+      background: #fbf3e4;
+      box-shadow: 0 8px 28px rgba(110, 79, 36, .13);
+    }
+    .planckgames-card .body { padding: 24px 0 24px 24px; gap: 8px; }
+    .planckgames-card .novelty-kicker { color: #586844; letter-spacing: .07em; }
+    .planckgames-card .title { font-size: clamp(1.8rem, 6vw, 2.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -.04em; }
+    .planckgames-card .sub { color: #505846; font-size: .9rem; line-height: 1.55; }
+    .planckgames-card .novelty-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      align-self: flex-start;
+      min-height: 46px;
+      margin-top: 7px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: #345d45;
+      color: #fffaf0;
+      font-size: .93rem;
+    }
+    .planckgames-art { display: block; width: 100%; height: auto; }
+    .planckgames-card:hover, .planckgames-card:focus-visible {
+      border-color: #547557;
+      box-shadow: 0 12px 30px rgba(52, 93, 69, .2);
+    }
+    .planckgames-card:focus-visible { outline-color: #345d45; }
+    .planckgames-card .chev { color: inherit; }
+    .planckgames-card:hover .chev { color: inherit; }
+    @media (max-width: 480px) {
+      .planckgames-card { grid-template-columns: minmax(0, 1fr); }
+      .planckgames-card .body { padding: 0 22px 22px; }
+      .planckgames-art { grid-row: 1; max-height: 210px; object-fit: contain; }
+      .planckgames-card .novelty-cta { align-self: stretch; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .planckgames-card, .planckgames-card .chev { transition: none; }
+      .planckgames-card:hover, .planckgames-card:focus-visible,
+      .planckgames-card:hover .chev { transform: none; }
+    }
+
     /* Libros: tarjetas con portada grande + reseña */
     .sub-label {
       font-size: .8rem;
@@ -608,6 +661,7 @@
 
     <!-- ============ NAVEGACIÓN ============ -->
     <nav class="section-nav" aria-label="Secciones">
+      <a href="#planckgames">Jugar con Planck</a>
       <a href="#novedad">Novedades</a>
       <a href="#libros">Libros</a>
       <a href="#musica">Música</a>
@@ -619,6 +673,15 @@
     <!-- ============ NOVEDAD ============ -->
     <p class="section-label" id="novedad">Novedades</p>
     <nav class="links" aria-label="Proyectos destacados">
+      <a class="link novelty-card planckgames-card" id="planckgames" href="https://planckgames.itinnitus.com" target="_blank" rel="noopener" aria-label="PlanckGames: jugar con Planck (abre en otra pestaña)">
+        <span class="body">
+          <span class="novelty-kicker">Cinco juegos · Un compañero muy especial</span>
+          <span class="title">PlanckGames</span>
+          <span class="sub">Aventuras, 2048, Bloques, Sudoku y Backgammon. Elige tu juego y disfruta un ratito con Planck.</span>
+          <span class="novelty-cta">Jugar con Planck <span class="chev" aria-hidden="true">↗</span></span>
+        </span>
+        <img class="planckgames-art" src="assets/planck/planck-games-play-v1.webp" alt="Planck invita a jugar: patitas estiradas, pompis arriba y su pelota azul." width="1000" height="667" decoding="async" />
+      </a>
       <a class="link novelty-card novelty-card--kamea accent-yellow" href="https://kameas.itinnitus.com" target="_blank" rel="noopener">
         <span class="icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
