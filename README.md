@@ -57,3 +57,20 @@ Conservar el deployment anterior para reversión y comprobar después la portada
 la nueva imagen, un audio de cada álbum, los enlaces y las rutas de las Functions.
 El proyecto existente ya tiene `itinnitus.com` configurado; no recrearlo ni
 modificar sus dominios, bindings o secretos para actualizar la portada.
+
+### Publicación PlanckGames · 2026-09-06
+
+Tarjeta y navegación publicadas en https://9a28f873.itinnitus-home.pages.dev y
+https://itinnitus.com, build ee043a2. El nombre visible del quinto juego es
+Planckgammon, conservando su ruta de juego. Sólo se subieron HTML y la nueva copia
+del WebP público aprobado; 130 archivos reutilizados. Functions compiladas con su
+configuración existente, sin cambios a endpoints, bindings, música ni credenciales.
+
+Verificación: siete tests y seis tamaños/temas locales; 132 archivos públicos
+preparados con hashes de assets iguales a la fuente completa, incluidos los audios
+ignorados por Git. Página pública, título de tarjeta, enlace y WebP SHA-256 verificados
+por HTTPS. Captura pública /tmp/itinnitus-planckgames-qa/public-home.png.
+
+Rollback público anterior: 2a3fca62-6974-4c73-bef1-4b5954bf064f en el historial Pages.
+Artefactos previos intactos en
+/home/carlos/Documentos/Repositorios/.itinnitus-deployment-backups/before-planck-20260907T000053Z.
