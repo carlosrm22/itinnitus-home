@@ -1,0 +1,14 @@
+name = "itinnitus-home"
+# Directorio de publicación dedicado: SOLO assets públicos (lo arma scripts/build-dist.sh).
+# Evita subir .dev.vars, wrangler.toml, docs, etc. como estáticos públicos.
+pages_build_output_dir = "dist"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[r2_buckets]]
+binding = "EBOOKS"
+bucket_name = "itinnitus-ebooks"
+
+# PUBLIC_BASE_URL no se define: el código usa el origen real de la request
+# (https://itinnitus.com en prod, 127.0.0.1:8788 en local). Evita romper
+# success_url / enlaces de descarga en producción.
