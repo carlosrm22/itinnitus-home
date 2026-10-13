@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>itinnitus · Carlos Alfonso Romero Muñoz</title>
+  <meta name="description" content="Enlaces de Carlos Alfonso Romero Muñoz: música y composición, libros publicados en Amazon y proyectos en GitHub." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png?v=2" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=2" />
+  <link rel="apple-touch-icon" href="assets/favicon.png?v=2" />
+  <link rel="stylesheet" href="assets/planck/planck-pet.css?v=1" />
+
+  <!-- Open Graph / redes sociales -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="itinnitus · Carlos Alfonso Romero Muñoz" />
+  <meta property="og:description" content="Música y composición, libros publicados en Amazon y proyectos en GitHub." />
+  <meta property="og:url" content="https://itinnitus.com" />
+  <meta property="og:image" content="https://itinnitus.com/assets/carlos.jpg" />
+  <meta name="twitter:card" content="summary" />
+
+  <style>
+    :root {
+      --blue: #1D71B8;
+      --red: #E30613;
+      --yellow: #FFDE00;
+      --bg: #ffffff;
+      --bg-soft: #f5f6f8;
+      --card: #ffffff;
+      --text: #16181d;
+      --muted: #6b7280;
+      --border: #e6e8ec;
+      --shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0e12;
+        --bg-soft: #14171d;
+        --card: #161a21;
+        --text: #f2f4f7;
+        --muted: #98a2b3;
+        --border: #232934;
+        --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.45);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Inter", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      background-image:
+        radial-gradient(60% 50% at 50% -10%, rgba(29,113,184,.10), transparent 70%),
+        radial-gradient(50% 40% at 90% 0%, rgba(255,222,0,.08), transparent 70%);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: clamp(40px, 8vw, 72px) 20px 56px;
+    }
+
+    /* Header */
+    header { text-align: center; margin-bottom: 36px; }
+    .avatar {
+      width: 116px; height: 116px;
+      margin: 0 auto 18px;
+      display: block;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--card);
+      box-shadow: 0 8px 22px rgba(0,0,0,.30);
+    }
+    h1 {
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      margin: 0 0 6px;
+      letter-spacing: -.02em;
+      font-weight: 700;
+    }
+    .tagline {
+      margin: 0 auto;
+      max-width: 40ch;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .tagline strong {
+      display: block;
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    /* Bio / Sobre mí */
+    .bio { color: var(--text); font-size: .96rem; line-height: 1.6; }
+    .bio p { margin: 0 0 12px; }
+    .bio p:last-child { margin-bottom: 0; }
+    .bio strong { font-weight: 700; }
+    .bio a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+    .bio a:hover { color: var(--red); }
+
+    /* Secciones */
+    .section-label {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 34px 4px 12px;
+    }
+
+    /* Tarjetas de enlace */
+    .links { display: grid; gap: 12px; }
+    .link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      color: var(--text);
+      text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .link:hover, .link:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      box-shadow: 0 10px 28px rgba(29,113,184,.16);
+      outline: none;
+    }
+    .link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .link .icon {
+      flex: 0 0 auto;
+      width: 38px; height: 38px;
+      display: grid; place-items: center;
+      border-radius: 11px;
+      background: var(--bg-soft);
+    }
+    .link .icon svg { width: 22px; height: 22px; }
+    .link .body { flex: 1 1 auto; min-width: 0; }
+    .link .title { font-weight: 600; font-size: 1rem; }
+    .link .sub { color: var(--muted); font-size: .85rem; }
+    .link .chev { flex: 0 0 auto; color: var(--muted); transition: transform .15s ease; }
+    .link:hover .chev { transform: translateX(3px); color: var(--blue); }
+
+    /* Acentos de color por categoría */
+    .accent-blue .icon   { background: rgba(29,113,184,.12); color: var(--blue); }
+    .accent-red .icon    { background: rgba(227,6,19,.12);  color: var(--red); }
+    .accent-yellow .icon { background: rgba(255,222,0,.18); color: #b58a00; }
+
+    /* Novedad destacada */
+    .novelty-card {
+      align-items: flex-start;
+      padding: 20px;
+      border-color: rgba(227,6,19,.32);
+      background: linear-gradient(135deg, rgba(227,6,19,.08), var(--card) 56%);
+    }
+    .novelty-card .icon { width: 46px; height: 46px; border-radius: 13px; }
+    .novelty-card .icon svg { width: 27px; height: 27px; }
+    .novelty-card .body { display: flex; flex-direction: column; gap: 4px; }
+    .novelty-kicker {
+      color: var(--red);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .novelty-card .title { font-size: 1.08rem; }
+    .novelty-card .sub { line-height: 1.48; }
+    .novelty-cta { margin-top: 3px; color: var(--blue); font-size: .82rem; font-weight: 700; }
+    .novelty-card--kamea {
+      border-color: rgba(181,138,0,.42);
+      background: linear-gradient(135deg, rgba(255,222,0,.13), var(--card) 56%);
+    }
+    .novelty-card--kamea .novelty-kicker { color: #8a6900; }
+    @media (prefers-color-scheme: dark) {
+      .novelty-card--kamea .novelty-kicker { color: var(--yellow); }
+    }
+
+    /* PlanckGames: invitación destacada, con su acuarela ya publicada. */
+    .planckgames-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+      scroll-margin-top: 14px;
+      color: #284535;
+      border: 2px solid #d5bb82;
+      border-radius: 22px;
+      background: #fbf3e4;
+      box-shadow: 0 8px 28px rgba(110, 79, 36, .13);
+    }
+    .planckgames-card .body { padding: 24px 0 24px 24px; gap: 8px; }
+    .planckgames-card .novelty-kicker { color: #586844; letter-spacing: .07em; }
+    .planckgames-card .title { font-size: clamp(1.8rem, 6vw, 2.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -.04em; }
+    .planckgames-card .sub { color: #505846; font-size: .9rem; line-height: 1.55; }
+    .planckgames-card .novelty-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      align-self: flex-start;
+      min-height: 46px;
+      margin-top: 7px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: #345d45;
+      color: #fffaf0;
+      font-size: .93rem;
+    }
+    .planckgames-art { display: block; width: 100%; height: auto; }
+    .planckgames-card:hover, .planckgames-card:focus-visible {
+      border-color: #547557;
+      box-shadow: 0 12px 30px rgba(52, 93, 69, .2);
+    }
+    .planckgames-card:focus-visible { outline-color: #345d45; }
+    .planckgames-card .chev { color: inherit; }
+    .planckgames-card:hover .chev { color: inherit; }
+    @media (max-width: 480px) {
+      .planckgames-card { grid-template-columns: minmax(0, 1fr); }
+      .planckgames-card .body { padding: 0 22px 22px; }
+      .planckgames-art { grid-row: 1; max-height: 210px; object-fit: contain; }
+      .planckgames-card .novelty-cta { align-self: stretch; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .planckgames-card, .planckgames-card .chev { transition: none; }
+      .planckgames-card:hover, .planckgames-card:focus-visible,
+      .planckgames-card:hover .chev { transform: none; }
+    }
+
+    /* Libros: tarjetas con portada grande + reseña */
+    .sub-label {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 24px 4px 12px;
+    }
+    .booklist { display: grid; gap: 12px; }
+    .book-item { display: grid; gap: 8px; }
+    .buy-btn {
+      width: 100%; padding: 11px 14px; border: 0; border-radius: 10px;
+      background: #25D1DA; color: #08252a; font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; font-family: inherit;
+    }
+    .buy-btn:hover { filter: brightness(1.05); }
+    .buy-btn:disabled { opacity: 0.6; cursor: default; }
+    .bookcard {
+      display: flex;
+      gap: 16px;
+      padding: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      color: var(--text);
+      text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    a.bookcard:hover, a.bookcard:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      box-shadow: 0 12px 28px rgba(29,113,184,.16);
+      outline: none;
+    }
+    a.bookcard:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .bc-cover {
+      flex: 0 0 auto;
+      position: relative;
+      width: 104px;
+      aspect-ratio: 5 / 8;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 3px 12px rgba(0,0,0,.28);
+    }
+    .bc-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bc-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      align-self: center;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .bc-meta {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .bc-title { font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
+    .bc-desc { font-size: .85rem; color: var(--muted); line-height: 1.42; }
+    .bc-cta { font-size: .8rem; font-weight: 600; color: var(--blue); margin-top: 2px; }
+    a.bookcard:hover .bc-cta { text-decoration: underline; }
+
+    /* "Próximamente": etiqueta sólida (sin transparencia) sobre portada negra */
+    .bookcard.soon { cursor: default; }
+    .bookcard.soon .bc-meta { color: var(--muted); }
+    .badge {
+      position: absolute;
+      top: 8px; left: 8px;
+      font-size: .56rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: #1a1207;
+      background: #f2c200;
+      padding: 4px 8px;
+      border-radius: 6px;
+      box-shadow: 0 1px 5px rgba(0,0,0,.55);
+    }
+
+    /* ============ MÚSICA / REPRODUCTOR ============ */
+    .player {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .pl-now {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 22px 18px 10px;
+    }
+    .pl-art {
+      flex: 0 0 auto;
+      width: min(78%, 260px);
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(29,113,184,.18), rgba(255,222,0,.18));
+      color: var(--blue);
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0,0,0,.40);
+    }
+    .pl-art img { width: 100%; height: 100%; object-fit: cover; }
+    .pl-art svg { width: 64px; height: 64px; }
+
+    /* Botón "Ver más" (libros en preparación) */
+    .more-btn {
+      display: block; width: 100%;
+      margin-top: 12px; padding: 12px 16px;
+      background: var(--card);
+      border: 1px dashed var(--border); border-radius: var(--radius);
+      color: var(--muted); font: inherit; font-size: .9rem; font-weight: 600;
+      cursor: pointer;
+      transition: border-color .15s ease, color .15s ease;
+    }
+    .more-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .more-books { margin-top: 12px; }
+    .more-books[hidden] { display: none; }
+    .pl-meta { width: 100%; max-width: 100%; }
+    .pl-kicker {
+      font-size: .68rem; text-transform: uppercase; letter-spacing: .1em;
+      font-weight: 700; color: var(--muted);
+    }
+    .pl-title {
+      font-weight: 700; font-size: 1.15rem; line-height: 1.25;
+      margin-top: 2px;
+    }
+    .pl-album { font-size: .85rem; color: var(--muted); }
+
+    .pl-progress { padding: 0 18px 4px; }
+    .pl-bar {
+      position: relative;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--bg-soft);
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    .pl-fill {
+      position: absolute; top: 0; left: 0; height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--blue), #4aa3e0);
+    }
+    .pl-times {
+      display: flex; justify-content: space-between;
+      font-size: .72rem; color: var(--muted);
+      margin-top: 6px; font-variant-numeric: tabular-nums;
+    }
+
+    .pl-controls {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; padding: 4px 18px 16px;
+    }
+    .pl-btn {
+      display: grid; place-items: center;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .pl-btn:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
+    .pl-btn:active { transform: scale(.94); }
+    .pl-btn svg { width: 20px; height: 20px; fill: currentColor; }
+    .pl-btn.side { width: 42px; height: 42px; }
+    .pl-btn.play {
+      width: 56px; height: 56px;
+      background: var(--blue); color: #fff; border-color: var(--blue);
+    }
+    .pl-btn.play:hover { color: #fff; filter: brightness(1.06); }
+    .pl-btn.play svg { width: 24px; height: 24px; }
+
+    .pl-list { border-top: 1px solid var(--border); }
+    .pl-track {
+      display: flex; align-items: center; gap: 12px;
+      width: 100%;
+      padding: 12px 18px;
+      background: none; border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      transition: background .12s ease;
+    }
+    .pl-list .pl-track:last-child { border-bottom: none; }
+    .pl-track:hover { background: var(--bg-soft); }
+    .pl-track.active { background: rgba(29,113,184,.08); }
+    .pl-track.active .pl-tnum { color: var(--blue); }
+    .pl-tnum {
+      flex: 0 0 auto; width: 18px;
+      font-size: .8rem; color: var(--muted);
+      font-variant-numeric: tabular-nums; text-align: center;
+    }
+    .pl-track.active .pl-tnum .eq { display: flex; }
+    .pl-track.active .pl-tnum .n { display: none; }
+    .pl-tnum .eq { display: none; gap: 2px; height: 13px; align-items: flex-end; justify-content: center; }
+    .pl-tnum .eq i {
+      width: 3px; background: var(--blue); border-radius: 2px;
+      animation: eq 1s ease-in-out infinite;
+    }
+    .pl-tnum .eq i:nth-child(1) { height: 40%; animation-delay: -.2s; }
+    .pl-tnum .eq i:nth-child(2) { height: 100%; animation-delay: -.5s; }
+    .pl-tnum .eq i:nth-child(3) { height: 65%; animation-delay: 0s; }
+    @keyframes eq { 0%,100% { transform: scaleY(.4); } 50% { transform: scaleY(1); } }
+    .pl-tinfo { flex: 1 1 auto; min-width: 0; }
+    .pl-tname { font-weight: 600; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pl-talbum { font-size: .76rem; color: var(--muted); }
+    .pl-yt {
+      flex: 0 0 auto;
+      display: inline-grid; place-items: center;
+      width: 30px; height: 30px; border-radius: 8px;
+      color: var(--red);
+      background: rgba(227,6,19,.10);
+    }
+    .pl-yt:hover { background: rgba(227,6,19,.18); }
+    .pl-yt svg { width: 17px; height: 17px; fill: currentColor; }
+
+    /* Encabezado de álbum dentro del reproductor (colapsable) */
+    .pl-ahead {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%;
+      padding: 10px 14px 10px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-soft);
+      transition: background .12s ease;
+    }
+    .pl-ahead:first-child { border-top: none; }
+    .pl-ahead:hover { background: rgba(29,113,184,.06); }
+    .pl-ah-main {
+      flex: 1 1 auto; min-width: 0;
+      display: flex; align-items: center; gap: 12px;
+      padding: 0; border: none; background: none;
+      color: var(--text); font: inherit; text-align: left; cursor: pointer;
+    }
+    .pl-ah-main:hover .pl-ah-title { color: var(--blue); }
+    .pl-ah-play {
+      flex: 0 0 auto;
+      width: 40px; height: 40px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--blue); color: #fff; border: none; cursor: pointer;
+      box-shadow: 0 2px 8px rgba(29,113,184,.30);
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .pl-ah-play:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .pl-ah-play:active { transform: scale(.94); }
+    .pl-ah-play svg { width: 18px; height: 18px; fill: #fff; }
+
+    /* Enlaces del álbum (playlist YouTube + streaming) */
+    .pl-ah-links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 12px; }
+    .pl-svc {
+      display: inline-grid; place-items: center; width: 34px; height: 34px;
+      border-radius: 9px; border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--muted);
+      transition: color .12s ease, border-color .12s ease, transform .12s ease;
+    }
+    .pl-svc:hover { transform: translateY(-1px); border-color: var(--blue); color: var(--blue); }
+    .pl-svc svg { width: 18px; height: 18px; fill: currentColor; }
+    .pl-svc-yt:hover, .pl-svc-ytmusic:hover { color: var(--red); border-color: var(--red); }
+    .pl-svc-spotify:hover { color: #1DB954; border-color: #1DB954; }
+    .pl-svc-apple:hover { color: #fa2d48; border-color: #fa2d48; }
+    .pl-svc-amazon:hover { color: #25D1DA; border-color: #25D1DA; }
+    .pl-svc-deezer:hover { color: #a238ff; border-color: #a238ff; }
+    .pl-svc-tidal:hover { color: var(--text); border-color: var(--text); }
+    .pl-ah-cover {
+      flex: 0 0 auto; width: 68px; height: 68px;
+      border-radius: 12px; overflow: hidden;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(29,113,184,.20), rgba(255,222,0,.18));
+      color: var(--blue);
+      box-shadow: 0 4px 14px rgba(0,0,0,.28);
+    }
+    .pl-ah-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .pl-ah-cover svg { width: 28px; height: 28px; }
+    .pl-ah-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .pl-ah-title { font-weight: 700; font-size: .92rem; line-height: 1.25; }
+    .pl-ah-meta { font-size: .72rem; color: var(--muted); line-height: 1.3; }
+    .pl-ah-count {
+      flex: 0 0 auto; font-size: .68rem; color: var(--muted);
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .pl-ah-toggle { flex: 0 0 auto; color: var(--muted); font-size: .9rem; transition: transform .2s ease; }
+    .pl-ahead.open .pl-ah-toggle { transform: rotate(90deg); }
+    .pl-atracks.collapsed { display: none; }
+    .pl-atracks .pl-track:last-child { border-bottom: none; }
+
+    /* Menú contextual por pista (⋮) y cola "a continuación" */
+    .pl-kebab {
+      flex: 0 0 auto;
+      width: 30px; height: 30px; border-radius: 8px;
+      display: inline-grid; place-items: center;
+      background: none; border: none; color: var(--muted);
+      cursor: pointer; font-size: 1.15rem; line-height: 1;
+      transition: background .12s ease, color .12s ease;
+    }
+    .pl-kebab:hover { background: var(--bg-soft); color: var(--blue); }
+
+    .pl-menu {
+      position: fixed; z-index: 50;
+      min-width: 220px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0,0,0,.38);
+      padding: 6px;
+      display: flex; flex-direction: column;
+    }
+    .pl-menu[hidden] { display: none; }
+    .pl-menu button {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%; padding: 10px 12px;
+      background: none; border: none; border-radius: 8px;
+      color: var(--text); font: inherit; font-size: .9rem;
+      text-align: left; cursor: pointer;
+    }
+    .pl-menu button:hover { background: var(--bg-soft); color: var(--blue); }
+    .pl-menu .mi { width: 18px; text-align: center; flex: 0 0 auto; font-size: .95rem; }
+
+    .pl-queue { border-top: 1px solid var(--border); background: var(--bg-soft); }
+    .pl-queue[hidden] { display: none; }
+    .pl-qhead {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 18px;
+    }
+    .pl-qtitle {
+      font-size: .68rem; text-transform: uppercase; letter-spacing: .1em;
+      font-weight: 700; color: var(--muted);
+    }
+    .pl-qcount {
+      display: inline-grid; place-items: center;
+      min-width: 18px; height: 18px; padding: 0 5px;
+      margin-left: 6px; border-radius: 99px;
+      background: var(--blue); color: #fff;
+      font-size: .66rem; font-weight: 700; letter-spacing: 0;
+    }
+    .pl-qclear {
+      background: none; border: none; color: var(--muted);
+      font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer;
+    }
+    .pl-qclear:hover { color: var(--red); }
+    .pl-qitem {
+      display: flex; align-items: center; gap: 12px;
+      width: 100%; padding: 9px 18px; cursor: pointer;
+      border-top: 1px solid var(--border);
+    }
+    .pl-qitem:hover { background: rgba(29,113,184,.06); }
+    .pl-qi-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+    .pl-qi-name { font-weight: 600; font-size: .88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pl-qi-al { font-size: .74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pl-qi-rm {
+      flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px;
+      background: none; border: none; color: var(--muted);
+      cursor: pointer; font-size: .85rem;
+    }
+    .pl-qi-rm:hover { background: var(--bg-soft); color: var(--red); }
+
+    .pl-toast {
+      position: fixed; left: 50%; bottom: 24px;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--blue); color: #fff;
+      padding: 10px 18px; border-radius: 99px;
+      font-size: .82rem; font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0,0,0,.32);
+      opacity: 0; pointer-events: none; z-index: 60;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .pl-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+
+    /* Navegación por secciones (chips de anclaje) */
+    .section-nav {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      margin: -6px 0 6px;
+    }
+    .section-nav a {
+      font-size: .82rem; font-weight: 600;
+      color: var(--text); background: var(--card);
+      border: 1px solid var(--border); border-radius: 99px;
+      padding: 7px 14px; text-decoration: none;
+      transition: border-color .15s ease, color .15s ease, transform .15s ease;
+    }
+    .section-nav a:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
+    .section-label { scroll-margin-top: 14px; }
+
+    /* Videos de YouTube */
+    .videos { display: grid; gap: 12px; margin: 0 0 14px; }
+    .video {
+      position: relative; aspect-ratio: 16 / 9;
+      border-radius: 12px; overflow: hidden;
+      background: #000; box-shadow: var(--shadow);
+    }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    /* Footer */
+    footer {
+      margin-top: 44px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <img class="avatar" src="assets/carlos.jpg" alt="Carlos Alfonso Romero Muñoz" width="116" height="116" />
+      <h1>Carlos Alfonso Romero Muñoz</h1>
+      <p class="tagline"><strong>Autor, compositor y desarrollador</strong>Economista · educación Montessori, símbolos, música y código.</p>
+    </header>
+
+    <!-- ============ NAVEGACIÓN ============ -->
+    <nav class="section-nav" aria-label="Secciones">
+      <a href="#planckgames">Jugar con Planck</a>
+      <a href="#novedad">Novedades</a>
+      <a href="#libros">Libros</a>
+      <a href="#musica">Música</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#codigo">Código</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <!-- ============ NOVEDAD ============ -->
+    <p class="section-label" id="novedad">Novedades</p>
+    <nav class="links" aria-label="Proyectos destacados">
+      <a class="link novelty-card planckgames-card" id="ukulele" href="https://ukulele.itinnitus.com" target="_blank" rel="noopener" aria-label="Ukulele con Planck: afinar y explorar acordes (abre en otra pestaña)">
+        <span class="body">
+          <span class="novelty-kicker">Nuevo · Tu compañero de práctica</span>
+          <span class="title">Ukulele con Planck</span>
+          <span class="sub">Afina tu ukulele, explora 120 acordes y guarda tus favoritos. Instálalo como app y toca sin conexión después de la primera carga, en modo claro u oscuro.</span>
+          <span class="novelty-cta">Afinar con Planck <span class="chev" aria-hidden="true">↗</span></span>
+        </span>
+        <img class="planckgames-art" src="assets/planck/planck-ukulele-v1.webp" alt="Ilustración de Planck escuchando junto a un ukulele de madera." width="855" height="900" decoding="async" />
+      </a>
+      <a class="link novelty-card planckgames-card" id="planckgames" href="https://planckgames.itinnitus.com" target="_blank" rel="noopener" aria-label="PlanckGames: jugar con Planck (abre en otra pestaña)">
+        <span class="body">
+          <span class="novelty-kicker">Cinco juegos · Un compañero muy especial</span>
+          <span class="title">PlanckGames</span>
+          <span class="sub">Aventuras, 2048, Bloques, Sudoku y Planckgammon. Elige tu juego y disfruta un ratito con Planck.</span>
+          <span class="novelty-cta">Jugar con Planck <span class="chev" aria-hidden="true">↗</span></span>
+        </span>
+        <img class="planckgames-art" src="assets/planck/planck-games-play-v1.webp" alt="Planck invita a jugar: patitas estiradas, pompis arriba y su pelota azul." width="1000" height="667" decoding="async" />
+      </a>
+      <a class="link novelty-card novelty-card--kamea accent-yellow" href="https://kameas.itinnitus.com" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="1"/>
+            <path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>
+            <path d="m5.5 18.5 5-5 3 1 5-8"/>
+          </svg>
+        </span>
+        <span class="body">
+          <span class="novelty-kicker">Nuevo laboratorio hermético</span>
+          <span class="title">Kamea Lab</span>
+          <span class="sub">Cuadrados mágicos interactivos del 3 × 3 al 9 × 9, con visualización numérica o hebrea, transformaciones, verificación matemática y exportación SVG.</span>
+          <span class="novelty-cta">Explorar Kamea Lab →</span>
+        </span>
+        <span class="chev" aria-hidden="true">↗</span>
+      </a>
+      <a class="link novelty-card accent-red" href="https://rubik.itinnitus.com" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 2 8 4.5v9L12 20l-8-4.5v-9L12 2Z"/>
+            <path d="m4 6.5 8 4.5 8-4.5M12 11v9M8 4.2l8 4.5M8 8.7l8-4.5"/>
+          </svg>
+        </span>
+        <span class="body">
+          <span class="novelty-kicker">Nuevo laboratorio interactivo</span>
+          <span class="title">Armonía Estocástica Rubik</span>
+          <span class="sub">Un cubo digital que convierte giros y recorridos en restricciones armónicas. Incluye tutorial de la teoría, tratado navegable y diagramas de acordes para piano y guitarra.</span>
+          <span class="novelty-cta">Explorar el laboratorio →</span>
+        </span>
+        <span class="chev" aria-hidden="true">↗</span>
+      </a>
+    </nav>
+
+    <!-- ============ LIBROS ============ -->
+    <p class="section-label" id="libros">Libros</p>
+
+    <p class="sub-label">Narrativa</p>
+    <div class="booklist">
+      <div class="book-item">
+        <a class="bookcard" href="https://www.amazon.com/dp/B0H853K94C" target="_blank" rel="noopener">
+          <span class="bc-cover"><img src="assets/books/ain-sof.jpg" alt="Portada de AIN SOF, segunda edición" loading="lazy" /></span>
+          <span class="bc-body">
+            <span class="bc-meta">NOVELA - Ciencia ficción</span>
+            <span class="bc-title">AIN SOF</span>
+            <span class="bc-desc">Una novela corta sobre cábala, modelos de lenguaje y la sospecha de que el Demiurgo no está siendo creado: está recordándose desde el futuro hacia el presente. Segunda edición revisada, con interior a color.</span>
+            <span class="bc-cta">Ver en Amazon →</span>
+          </span>
+        </a>
+      </div>
+      <div class="book-item">
+        <a class="bookcard" href="https://www.amazon.com.mx/dp/B0H7W8KZ4V" target="_blank" rel="noopener">
+          <span class="bc-cover"><img src="assets/books/carne-ajena.jpg" alt="Portada de Carne ajena" loading="lazy" /></span>
+          <span class="bc-body">
+            <span class="bc-meta">Novela · terror cósmico</span>
+            <span class="bc-title">Carne ajena</span>
+            <span class="bc-desc">Un legajo de expedientes que no deberían citarse entre sí, ochenta años de luces lentas sobre el desierto, y una historia contada en documentos que el lector arma bajo su propio riesgo.</span>
+            <span class="bc-cta">Ver en Amazon →</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <p class="sub-label">Biblioteca Hermética</p>
+    <div class="booklist">
+      <div class="book-item">
+        <a class="bookcard" href="https://www.amazon.com.mx/dp/B0GX3GP1FY" target="_blank" rel="noopener">
+          <span class="bc-cover"><img src="assets/books/hermetismo-lucido.jpg" alt="Portada de Hermetismo lúcido" loading="lazy" /></span>
+          <span class="bc-body">
+            <span class="bc-meta">Vol. I</span>
+            <span class="bc-title">Hermetismo lúcido</span>
+            <span class="bc-desc">Guía de estudio esotérico para quien ama el misterio y desconfía de las certezas fáciles. Desconfiar del humo sin apagar el incienso.</span>
+            <span class="bc-cta">Ver en Amazon →</span>
+          </span>
+        </a>
+      </div>
+      <div class="book-item">
+        <a class="bookcard" href="https://www.amazon.com.mx/dp/B0H2Q85HPP" target="_blank" rel="noopener">
+          <span class="bc-cover"><img src="assets/books/tarot-lucido.jpg" alt="Portada de Tarot lúcido" loading="lazy" /></span>
+          <span class="bc-body">
+            <span class="bc-meta">Vol. II</span>
+            <span class="bc-title">Tarot lúcido</span>
+            <span class="bc-desc">Guía crítica del tarot como lenguaje simbólico, no como oráculo. La gramática Golden Dawn explicada con lucidez.</span>
+            <span class="bc-cta">Ver en Amazon →</span>
+          </span>
+        </a>
+      </div>
+    </div>
+    <button class="more-btn" id="moreBtn" type="button" aria-expanded="false" aria-controls="moreBooks">Ver 4 títulos en preparación ▾</button>
+    <div class="booklist more-books" id="moreBooks" hidden>
+      <span class="bookcard soon" aria-label="Cábala hermética lúcida, próximamente">
+        <span class="bc-cover"><span class="badge">Próximamente</span><img src="assets/books/cabala-lucida.jpg" alt="Portada de Cábala hermética lúcida" loading="lazy" /></span>
+        <span class="bc-body">
+          <span class="bc-meta">Vol. III · Próximamente</span>
+          <span class="bc-title">Cábala hermética lúcida</span>
+          <span class="bc-desc">El sistema de las sefirot y las correspondencias, leído como gramática simbólica.</span>
+        </span>
+      </span>
+      <span class="bookcard soon" aria-label="Astrología lúcida, próximamente">
+        <span class="bc-cover"><span class="badge">Próximamente</span><img src="assets/books/astrologia-lucida.jpg" alt="Portada de Astrología lúcida" loading="lazy" /></span>
+        <span class="bc-body">
+          <span class="bc-meta">Vol. IV · Próximamente</span>
+          <span class="bc-title">Astrología lúcida</span>
+          <span class="bc-desc">Cosmología simbólica, sin determinismo ni horóscopos de feria.</span>
+        </span>
+      </span>
+      <span class="bookcard soon" aria-label="Ritual lúcido, próximamente">
+        <span class="bc-cover"><span class="badge">Próximamente</span><img src="assets/books/ritual-lucido.jpg" alt="Portada de Ritual lúcido" loading="lazy" /></span>
+        <span class="bc-body">
+          <span class="bc-meta">Vol. V · Próximamente</span>
+          <span class="bc-title">Ritual lúcido</span>
+          <span class="bc-desc">La práctica ritual estudiada con rigor, sin superstición.</span>
+        </span>
+      </span>
+      <span class="bookcard soon" aria-label="Alquimia lúcida, próximamente">
+        <span class="bc-cover"><span class="badge">Próximamente</span><img src="assets/books/alquimia-lucida.jpg" alt="Portada de Alquimia lúcida" loading="lazy" /></span>
+        <span class="bc-body">
+          <span class="bc-meta">Vol. VI · Próximamente</span>
+          <span class="bc-title">Alquimia lúcida</span>
+          <span class="bc-desc">La transformación simbólica de la materia y del alma.</span>
+        </span>
+      </span>
+    </div>
+
+    <nav class="links" style="margin-top: 14px;">
+      <a class="link accent-yellow" href="https://www.amazon.com/author/itinnitus" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </span>
+        <span class="body">
+          <span class="title">Mi página de autor en Amazon</span>
+          <span class="sub">Todos mis libros en un solo lugar</span>
+        </span>
+        <span class="chev" aria-hidden="true">→</span>
+      </a>
+    </nav>
+
+    <!-- ============ MÚSICA ============ -->
+    <p class="section-label" id="musica">Música</p>
+    <section class="player" id="player" aria-label="Reproductor de música">
+      <div class="pl-now">
+        <div class="pl-art" id="plArt" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+        </div>
+        <div class="pl-meta">
+          <div class="pl-kicker">Reproduciendo</div>
+          <div class="pl-title" id="plTitle">Selecciona una pista</div>
+          <div class="pl-album" id="plAlbum">—</div>
+        </div>
+      </div>
+
+      <div class="pl-progress">
+        <div class="pl-bar" id="plBar" role="slider" aria-label="Progreso" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="pl-fill" id="plFill"></div>
+        </div>
+        <div class="pl-times"><span id="plCur">0:00</span><span id="plDur">0:00</span></div>
+      </div>
+
+      <div class="pl-controls">
+        <button class="pl-btn side" id="plPrev" aria-label="Anterior" type="button">
+          <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button class="pl-btn play" id="plPlay" aria-label="Reproducir" type="button">
+          <svg id="plPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="pl-btn side" id="plNext" aria-label="Siguiente" type="button">
+          <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+        </button>
+      </div>
+
+      <div class="pl-list" id="plList"></div>
+    </section>
+
+    <p class="sub-label">Videos</p>
+    <div class="videos">
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/HmGHaP-l4wI" title="Video de Carlos Romero" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/9twtmlnR5S8" title="Video de Carlos Romero" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+    <nav class="links">
+      <a class="link accent-red" href="https://www.youtube.com/@tinnituscarlos" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8C23 15.2 23 12 23 12zM9.8 15.3V8.7l5.7 3.3z"/></svg>
+        </span>
+        <span class="body">
+          <span class="title">Mi canal de YouTube</span>
+          <span class="sub">@tinnituscarlos</span>
+        </span>
+        <span class="chev" aria-hidden="true">→</span>
+      </a>
+    </nav>
+
+    <!-- ============ SOBRE MÍ ============ -->
+    <p class="section-label" id="sobre-mi">Sobre mí</p>
+    <div class="bio">
+      <p>Carlos Alfonso Romero Muñoz es economista, compositor, desarrollador y autor. Pero su formación empezó mucho antes de cualquier título: se educó íntegramente en el método Montessori —de nido a casa de niños y taller— de la mano de su madre, <a href="https://certificacionmontessori.com/publicaciones" target="_blank" rel="noopener">Roxana Muñoz</a>, guía y autora Montessori. Esa raíz atraviesa todo lo que hace.</p>
+      <p>De su padre, <a href="https://www.facebook.com/PonchoRomeroVozYSombrero/mentions/" target="_blank" rel="noopener">Alfonso Romero Hernández</a> —voz de Los Ponchos, locutor, músico e ilusionista— heredó la guitarra y la música, y también otra forma de mirar la magia: la del asombro con mecanismo. De él aprendió que todo «milagro» puede esconder una técnica, y que descubrir el truco no mata la maravilla: a veces la vuelve más precisa. Ahí nació buena parte de su escepticismo mágico.</p>
+      <p>Desde hace más de quince años dirige la <a href="https://asociacionmontessori.com.mx" target="_blank" rel="noopener">Asociación Montessori de México (AMMAC)</a>, y es contador financiero y cofundador de la Sociedad de Escuelas Montessori S.C. Escribe con regularidad en <a href="https://montessorimexico.org" target="_blank" rel="noopener">montessorimexico.org</a> sobre educación, tecnología y finanzas: tres lenguajes que, en su trabajo, no compiten sino que se traducen entre sí.</p>
+      <p>Como autor diseñó la Biblioteca Hermética, una pequeña línea editorial con filosofía propia —el escepticismo mágico—: profundidad sin humo y rigor sin cinismo, para quien ama el misterio y desconfía de las certezas fáciles. Con la novela <em>Ain Sof: El evangelio del demiurgo que nació hacia atrás</em> llevó esa misma indagación a la ficción, y la continúa en <em>Carne ajena</em>, su segunda novela.</p>
+      <p>Cuando no escribe, desarrolla software o compone música —del piano del jazz contemporáneo al bolero y la guitarra eléctrica—. Cree que el misterio no necesita mentir, que un símbolo bien leído ordena la atención mejor que cualquier promesa, y que se puede estudiar lo invisible sin apagar el incienso ni cerrar las ventanas.</p>
+      <p>Vive en Ciudad de México.</p>
+    </div>
+
+    <!-- ============ PROYECTOS / CÓDIGO ============ -->
+    <p class="section-label" id="codigo">Código</p>
+    <nav class="links">
+      <a class="link accent-blue" href="https://github.com/carlosrm22" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+        </span>
+        <span class="body">
+          <span class="title">GitHub</span>
+          <span class="sub">@carlosrm22 · mis repositorios y proyectos</span>
+        </span>
+        <span class="chev" aria-hidden="true">→</span>
+      </a>
+    </nav>
+
+    <!-- ============ CONTACTO ============ -->
+    <p class="section-label" id="contacto">Contacto</p>
+    <nav class="links">
+      <a class="link accent-yellow" href="mailto:contacto@itinnitus.com">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </span>
+        <span class="body">
+          <span class="title">Escríbeme</span>
+          <span class="sub">contacto@itinnitus.com</span>
+        </span>
+        <span class="chev" aria-hidden="true">→</span>
+      </a>
+    </nav>
+
+    <!--
+      Huecos listos para sumar después:
+      · Mermaid → https://mermaid.itinnitus.com
+      · AMMAC / Montessori
+      · Astrología (astro@itinnitus.com)
+    -->
+
+    <footer>
+      <p>© <span id="year">2026</span> · itinnitus.com</p>
+    </footer>
+  </main>
+
+  <script src="assets/music/albums.js?v=monolito-222"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* Toggle "Ver más" de libros en preparación */
+    (function () {
+      const btn = document.getElementById('moreBtn');
+      const box = document.getElementById('moreBooks');
+      if (!btn || !box) return;
+      btn.addEventListener('click', () => {
+        const show = box.hasAttribute('hidden');
+        if (show) box.removeAttribute('hidden'); else box.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', String(show));
+        btn.textContent = show ? 'Ver menos ▴' : 'Ver 4 títulos en preparación ▾';
+      });
+    })();
+
+    /* Catálogo de música (ALBUMS / ALBUM_DUR): ver assets/music/albums.js */
+
+    (function () {
+      const audio = new Audio();
+      audio.preload = "metadata";
+
+
+      // Cola continua a partir de los álbumes (cada pista recuerda su álbum)
+      const QUEUE = [];
+      ALBUMS.forEach(al => al.tracks.forEach(t => QUEUE.push({ t, al })));
+      let current = -1;
+
+      const el = id => document.getElementById(id);
+      const listEl = el('plList');
+      const titleEl = el('plTitle'), albumEl = el('plAlbum'), artEl = el('plArt');
+      const fillEl = el('plFill'), barEl = el('plBar');
+      const curEl = el('plCur'), durEl = el('plDur');
+      const playBtn = el('plPlay'), playIcon = el('plPlayIcon');
+      const rowEls = [];
+
+      const ICON_PLAY = '<path d="M8 5v14l11-7z"/>';
+      const ICON_PAUSE = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+      const ICON_NOTE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>';
+      const YT_SVG = '<svg viewBox="0 0 24 24"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8C23 15.2 23 12 23 12zM9.8 15.3V8.7l5.7 3.3z"/></svg>';
+      const SVG_SPOTIFY = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.62.62 0 0 1-.86.21c-2.35-1.44-5.3-1.76-8.79-.96a.62.62 0 1 1-.28-1.21c3.81-.87 7.08-.5 9.72 1.11.3.18.39.57.21.85zm1.23-2.73a.78.78 0 0 1-1.07.26c-2.69-1.66-6.79-2.14-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.57 11.24 1.33.37.22.49.7.25 1.07zm.11-2.85C14.78 8.97 9.5 8.78 6.5 9.69a.94.94 0 1 1-.54-1.8c3.44-1.04 9.27-.84 12.93 1.33a.94.94 0 0 1-.96 1.61z"/></svg>';
+      const SVG_APPLE = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.2 4.6V13a2.6 2.6 0 1 1-1.6-2.4V8.3l-3.8 1v5.1a2.6 2.6 0 1 1-1.6-2.4V8.1l7-1.5z"/></svg>';
+      const SVG_AMAZON = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3 5v6.2A2.6 2.6 0 1 1 13.4 11V9.1l-3 .8v4.9A2.6 2.6 0 1 1 8.8 12.4V8l6.2-1z"/></svg>';
+      const SVG_DEEZER = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="17" y="6" width="5" height="3"/><rect x="17" y="10.5" width="5" height="3"/><rect x="10.5" y="10.5" width="5" height="3"/><rect x="17" y="15" width="5" height="3"/><rect x="10.5" y="15" width="5" height="3"/><rect x="4" y="15" width="5" height="3"/></svg>';
+      const SVG_TIDAL = '<svg viewBox="0 0 24 24"><path d="M6.2 6 9 8.8 6.2 11.6 3.4 8.8zM11.8 6l2.8 2.8-2.8 2.8L9 8.8zM17.4 6l2.8 2.8-2.8 2.8-2.8-2.8zM11.8 11.6l2.8 2.8-2.8 2.8L9 14.4z"/></svg>';
+
+      const fmt = s => {
+        if (!isFinite(s)) return "0:00";
+        const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+        return m + ":" + String(sec).padStart(2, "0");
+      };
+
+      // Pinta una portada; si la imagen no existe, cae al ícono de nota
+      function paintCover(box, cover) {
+        if (!cover) { box.innerHTML = ICON_NOTE; return; }
+        const img = new Image();
+        img.alt = "";
+        img.onerror = () => { box.innerHTML = ICON_NOTE; };
+        box.innerHTML = "";
+        box.appendChild(img);
+        img.src = cover;
+      }
+
+      // Construir la lista agrupada por álbum (colapsable + botón reproducir álbum)
+      const qWrap = [];
+      const NOW = new Date();
+      // Un enlace con fecha .pub/.playlistPub solo se muestra cuando ya llegó esa fecha/hora
+      const pubReady = d => !d || new Date(d) <= NOW;
+      let qi = 0;
+      ALBUMS.forEach((al, ai) => {
+        const startIdx = qi;
+        const count = al.tracks.length + (al.tracks.length === 1 ? ' pista' : ' pistas');
+
+        const head = document.createElement('div');
+        head.className = 'pl-ahead' + (ai === 0 ? ' open' : '');
+
+        // Cuerpo (portada + info): despliega/colapsa
+        const main = document.createElement('button');
+        main.type = 'button';
+        main.className = 'pl-ah-main';
+        main.setAttribute('aria-expanded', ai === 0 ? 'true' : 'false');
+        main.innerHTML =
+          '<span class="pl-ah-cover"></span>' +
+          '<span class="pl-ah-info"><span class="pl-ah-title"></span>' +
+          '<span class="pl-ah-meta"></span></span>' +
+          '<span class="pl-ah-toggle" aria-hidden="true">▸</span>';
+        main.querySelector('.pl-ah-title').textContent = al.title;
+        const dur = ALBUM_DUR[al.title];
+        let durTxt = '';
+        if (dur) {
+          const p = dur.split(':').map(Number);
+          const sec = p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1];
+          durTxt = ' · ' + Math.max(1, Math.round(sec / 60)) + ' min';
+        }
+        main.querySelector('.pl-ah-meta').textContent =
+          (al.meta ? al.meta + ' · ' : '') + count + durTxt;
+        paintCover(main.querySelector('.pl-ah-cover'), al.cover);
+
+        // Botón reproducir álbum: arranca desde la 1.ª pista
+        const playAl = document.createElement('button');
+        playAl.type = 'button';
+        playAl.className = 'pl-ah-play';
+        playAl.title = 'Reproducir álbum';
+        playAl.setAttribute('aria-label', 'Reproducir ' + al.title);
+        playAl.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+        playAl.addEventListener('click', () => load(startIdx, true));
+
+        const wrap = document.createElement('div');
+        wrap.className = 'pl-atracks' + (ai === 0 ? '' : ' collapsed');
+        main.addEventListener('click', () => {
+          const collapsed = wrap.classList.toggle('collapsed');
+          head.classList.toggle('open', !collapsed);
+          main.setAttribute('aria-expanded', String(!collapsed));
+        });
+
+        head.appendChild(main);
+        head.appendChild(playAl);
+
+        // Fila de enlaces del álbum: playlist de YouTube + streaming (si existen)
+        const albumLinks = [];
+        if (al.playlist && pubReady(al.playlistPub)) albumLinks.push({ url: al.playlist, label: 'Ver en YouTube', cls: 'yt', svg: YT_SVG });
+        if (al.links) {
+          [['spotify', 'Spotify', SVG_SPOTIFY], ['apple', 'Apple Music', SVG_APPLE],
+           ['ytmusic', 'YouTube Music', YT_SVG], ['amazon', 'Amazon Music', SVG_AMAZON],
+           ['deezer', 'Deezer', SVG_DEEZER], ['tidal', 'Tidal', SVG_TIDAL]
+          ].forEach(s => { if (al.links[s[0]]) albumLinks.push({ url: al.links[s[0]], label: s[1], cls: s[0], svg: s[2] }); });
+        }
+        let linksRow = null;
+        if (albumLinks.length) {
+          linksRow = document.createElement('div');
+          linksRow.className = 'pl-ah-links';
+          albumLinks.forEach(l => {
+            const a = document.createElement('a');
+            a.className = 'pl-svc pl-svc-' + l.cls;
+            a.href = l.url; a.target = '_blank'; a.rel = 'noopener';
+            a.title = l.label; a.setAttribute('aria-label', l.label + ' — ' + al.title);
+            a.innerHTML = l.svg;
+            linksRow.appendChild(a);
+          });
+        }
+
+        al.tracks.forEach((t, j) => {
+          const idx = qi++;
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'pl-track';
+          row.innerHTML =
+            '<span class="pl-tnum"><span class="n">' + (j + 1) + '</span>' +
+            '<span class="eq"><i></i><i></i><i></i></span></span>' +
+            '<span class="pl-tinfo"><span class="pl-tname"></span></span>';
+          row.querySelector('.pl-tname').textContent = t.title;
+          if (t.youtube && pubReady(t.pub)) {
+            const yt = document.createElement('a');
+            yt.className = 'pl-yt';
+            yt.href = t.youtube;
+            yt.target = '_blank';
+            yt.rel = 'noopener';
+            yt.title = 'Ver video en YouTube';
+            yt.setAttribute('aria-label', 'Ver "' + t.title + '" en YouTube');
+            yt.innerHTML = YT_SVG;
+            yt.addEventListener('click', e => e.stopPropagation());
+            row.appendChild(yt);
+          }
+          const kebab = document.createElement('span');
+          kebab.className = 'pl-kebab';
+          kebab.setAttribute('role', 'button');
+          kebab.setAttribute('tabindex', '0');
+          kebab.setAttribute('aria-haspopup', 'menu');
+          kebab.setAttribute('aria-label', 'Opciones de "' + t.title + '"');
+          kebab.textContent = '⋮';
+          kebab.addEventListener('click', e => { e.stopPropagation(); openMenu(idx, kebab); });
+          kebab.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openMenu(idx, kebab); }
+          });
+          row.appendChild(kebab);
+          row.addEventListener('click', () => { current === idx ? toggle() : load(idx, true); });
+          wrap.appendChild(row);
+          rowEls.push(row);
+          qWrap.push({ head, wrap, main });
+        });
+
+        listEl.appendChild(head);
+        if (linksRow) listEl.appendChild(linksRow);
+        listEl.appendChild(wrap);
+      });
+
+      // Portada inicial: la del primer álbum
+      if (ALBUMS[0]) paintCover(artEl, ALBUMS[0].cover);
+
+      function highlight() {
+        rowEls.forEach((r, i) => r.classList.toggle('active', i === current));
+      }
+
+      function load(i, play) {
+        current = i;
+        const { t, al } = QUEUE[i];
+        audio.src = t.src;
+        titleEl.textContent = t.title;
+        albumEl.textContent = al.title;
+        paintCover(artEl, al.cover);
+        highlight();
+        // Abrir el álbum de la pista en curso si estaba colapsado
+        const w = qWrap[i];
+        if (w) {
+          w.wrap.classList.remove('collapsed');
+          w.head.classList.add('open');
+          w.main.setAttribute('aria-expanded', 'true');
+        }
+        if (play) audio.play().catch(() => {});
+      }
+
+      function toggle() {
+        if (current < 0) return load(0, true);
+        audio.paused ? audio.play().catch(() => {}) : audio.pause();
+      }
+
+      /* ---- Cola "reproducir a continuación" (estilo YouTube Music) ---- */
+      const upNext = [];
+
+      // Panel de cola, insertado sobre la lista de álbumes
+      const queuePanel = document.createElement('div');
+      queuePanel.className = 'pl-queue';
+      queuePanel.hidden = true;
+      queuePanel.innerHTML =
+        '<div class="pl-qhead"><span class="pl-qtitle">A continuación ' +
+        '<span class="pl-qcount">0</span></span>' +
+        '<button class="pl-qclear" type="button">Limpiar</button></div>' +
+        '<div class="pl-qlist"></div>';
+      listEl.parentNode.insertBefore(queuePanel, listEl);
+      const qCountEl = queuePanel.querySelector('.pl-qcount');
+      const qListEl = queuePanel.querySelector('.pl-qlist');
+      queuePanel.querySelector('.pl-qclear').addEventListener('click', () => {
+        upNext.length = 0; renderQueue();
+      });
+
+      function renderQueue() {
+        qCountEl.textContent = upNext.length;
+        if (!upNext.length) { queuePanel.hidden = true; qListEl.innerHTML = ''; return; }
+        queuePanel.hidden = false;
+        qListEl.innerHTML = '';
+        upNext.forEach((qIdx, k) => {
+          const { t, al } = QUEUE[qIdx];
+          const item = document.createElement('div');
+          item.className = 'pl-qitem';
+          item.innerHTML =
+            '<span class="pl-qi-info"><span class="pl-qi-name"></span>' +
+            '<span class="pl-qi-al"></span></span>' +
+            '<button class="pl-qi-rm" type="button" aria-label="Quitar de la cola">✕</button>';
+          item.querySelector('.pl-qi-name').textContent = t.title;
+          item.querySelector('.pl-qi-al').textContent = al.title;
+          item.addEventListener('click', () => { upNext.splice(k, 1); renderQueue(); load(qIdx, true); });
+          item.querySelector('.pl-qi-rm').addEventListener('click', e => {
+            e.stopPropagation(); upNext.splice(k, 1); renderQueue();
+          });
+          qListEl.appendChild(item);
+        });
+      }
+
+      // Menú contextual por pista
+      const menu = document.createElement('div');
+      menu.className = 'pl-menu';
+      menu.setAttribute('role', 'menu');
+      menu.hidden = true;
+      menu.innerHTML =
+        '<button type="button" role="menuitem" data-act="now"><span class="mi">▸</span>Reproducir ahora</button>' +
+        '<button type="button" role="menuitem" data-act="next"><span class="mi">⏭</span>Reproducir a continuación</button>' +
+        '<button type="button" role="menuitem" data-act="queue"><span class="mi">＋</span>Agregar a la cola</button>';
+      document.body.appendChild(menu);
+      let menuTarget = -1;
+
+      function openMenu(idx, anchor) {
+        menuTarget = idx;
+        menu.hidden = false;
+        const r = anchor.getBoundingClientRect();
+        const mw = menu.offsetWidth, mh = menu.offsetHeight;
+        const left = Math.max(8, Math.min(r.right - mw, window.innerWidth - mw - 8));
+        let top = r.bottom + 6;
+        if (top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh - 6);
+        menu.style.left = left + 'px';
+        menu.style.top = top + 'px';
+      }
+      function closeMenu() { menu.hidden = true; menuTarget = -1; }
+      menu.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        if (menuTarget < 0) return;
+        const act = b.dataset.act;
+        if (act === 'now') load(menuTarget, true);
+        else if (act === 'next') { upNext.unshift(menuTarget); renderQueue(); toast('Se reproducirá a continuación'); }
+        else { upNext.push(menuTarget); renderQueue(); toast('Agregada a la cola'); }
+        closeMenu();
+      }));
+      document.addEventListener('click', e => {
+        if (menu.hidden) return;
+        if (menu.contains(e.target) || e.target.closest('.pl-kebab')) return;
+        closeMenu();
+      });
+
+      // Toast breve de confirmación
+      const toastEl = document.createElement('div');
+      toastEl.className = 'pl-toast';
+      toastEl.setAttribute('role', 'status');
+      document.body.appendChild(toastEl);
+      let toastTimer;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1700);
+      }
+
+      // Avance: primero la cola manual, luego el flujo lineal del álbum
+      function advance() {
+        if (upNext.length) { const i = upNext.shift(); renderQueue(); load(i, true); }
+        else load((current + 1) % QUEUE.length, true);
+      }
+
+      playBtn.addEventListener('click', toggle);
+      el('plPrev').addEventListener('click', () => load((current - 1 + QUEUE.length) % QUEUE.length, true));
+      el('plNext').addEventListener('click', advance);
+
+      audio.addEventListener('play', () => {
+        playIcon.innerHTML = ICON_PAUSE;
+        playBtn.setAttribute('aria-label', 'Pausar');
+      });
+      audio.addEventListener('pause', () => {
+        playIcon.innerHTML = ICON_PLAY;
+        playBtn.setAttribute('aria-label', 'Reproducir');
+      });
+      audio.addEventListener('loadedmetadata', () => durEl.textContent = fmt(audio.duration));
+      audio.addEventListener('timeupdate', () => {
+        const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+        fillEl.style.width = pct + '%';
+        curEl.textContent = fmt(audio.currentTime);
+        barEl.setAttribute('aria-valuenow', Math.round(pct));
+      });
+      audio.addEventListener('ended', advance);
+
+      function seek(clientX) {
+        const r = barEl.getBoundingClientRect();
+        const pct = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+        if (audio.duration) audio.currentTime = pct * audio.duration;
+      }
+      barEl.addEventListener('click', e => seek(e.clientX));
+      barEl.addEventListener('keydown', e => {
+        if (!audio.duration) return;
+        if (e.key === 'ArrowRight') audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+        if (e.key === 'ArrowLeft') audio.currentTime = Math.max(0, audio.currentTime - 5);
+      });
+    })();
+  </script>
+
+  <script>
+    // Compra de ebooks: redirige a Stripe Checkout.
+    document.querySelectorAll('.buy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const prev = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Redirigiendo…';
+        try {
+          const r = await fetch('/api/checkout', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ bookId: btn.dataset.book }),
+          });
+          const data = await r.json();
+          if (data.url) {
+            window.location = data.url;
+          } else {
+            throw new Error(data.error || 'error');
+          }
+        } catch {
+          alert('No se pudo iniciar el pago. Inténtalo de nuevo.');
+          btn.disabled = false;
+          btn.textContent = prev;
+        }
+      });
+    });
+  </script>
+  <script type="module" src="assets/planck/planck-pet.js?v=1"></script>
+</body>
+</html>
