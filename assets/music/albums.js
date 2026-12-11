@@ -137,7 +137,7 @@ const ALBUMS = [
       { title: "Lengua madre", src: "assets/music/primates-cosmicos/primates-06.mp3", youtube: "https://youtu.be/I6Se5jCf-2I", pub: "2026-08-27T19:00" },
       { title: "Astrónomo de piedra", src: "assets/music/primates-cosmicos/primates-07.mp3", youtube: "https://youtu.be/1c6eg2PCasM", pub: "2026-08-28T19:00" },
       { title: "Volver al árbol", src: "assets/music/primates-cosmicos/primates-08.mp3", youtube: "https://youtu.be/voklFqDq_uI", pub: "2026-08-29T19:00" },
-      { title: "Monolito", src: "assets/music/primates-cosmicos/primates-02.mp3", youtube: "https://youtu.be/p4-uA9Lohrg", pub: "2026-08-30T19:00" }
+      { title: "Monolito", src: "assets/music/primates-cosmicos/primates-02.mp3?v=monolito-222", youtube: "https://youtu.be/p4-uA9Lohrg", pub: "2026-08-30T19:00" }
     ]
   },
   {
@@ -243,7 +243,7 @@ const ALBUM_DUR = {
   "El Dios sin manos": "27:50",
   "Trifase": "22:08",
   "El Gran Río": "21:01",
-  "Primates Cósmicos": "19:31",
+  "Primates Cósmicos": "18:19",
   "El Carro": "23:11",
   "Carnevalle": "11:45",
   "Los Ponchos · Vol. 1": "36:05",
